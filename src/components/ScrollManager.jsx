@@ -72,21 +72,35 @@ export default function ScrollManager() {
   }, []);
 
   // Remember how far the visitor has scrolled on the current page.
+  //
+  // Scroll events alone are NOT enough: the browser delivers them once per frame, so a fast
+  // click can navigate before the last scroll event has fired, and we would save a stale 0.
+  // So we also sample the position at the moments that START a navigation, all of which
+  // happen BEFORE React swaps the page (the screen still shows the old page):
+  //   click / keydown (capture phase: runs before the link's own handler), and popstate
+  //   (the browser's Back / Forward button).
   useEffect(() => {
-    const onScroll = () => {
+    const sample = () => {
       current.current.y = window.scrollY;
     };
     // Saving normally happens when we leave a page (below). A refresh or closing the tab leaves
     // without a route change, so save then too. "pagehide" fires in both cases.
     const onLeave = () => {
+      sample();
       const { key, y } = current.current;
       if (key === null) return;
       writePositions({ ...readPositions(), [key]: y });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", sample, { passive: true });
+    document.addEventListener("click", sample, true);
+    document.addEventListener("keydown", sample, true);
+    window.addEventListener("popstate", sample);
     window.addEventListener("pagehide", onLeave);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", sample);
+      document.removeEventListener("click", sample, true);
+      document.removeEventListener("keydown", sample, true);
+      window.removeEventListener("popstate", sample);
       window.removeEventListener("pagehide", onLeave);
     };
   }, []);
@@ -114,7 +128,7 @@ export default function ScrollManager() {
     } // same page, query string only: leave the scroll alone
 
     // 3. Now this is the current page.
-    current.current = { key: location.key, pathname: location.pathname, y: window.scrollY };
+    current.current = { key: location.key, pathname: location.pathname, y: 0 };
   }, [location.key, location.pathname, navigationType]);
 
   return null;

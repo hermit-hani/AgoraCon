@@ -4,6 +4,8 @@ import AddToPlanButton from "../components/AddToPlanButton.jsx";
 import { useEvents } from "../context/EventsContext.jsx";
 import { capacityUnit, isFixedTeam, isTeamEvent, rangeLabel, seatsLabel } from "../rules/seats.js";
 import { formatPKR, isEarlyBird, todayISO, unitPrice } from "../rules/pricing.js";
+import { useOlympusBackground } from "../components/useOlympusBackground.js";
+import "../styles/olympus.css";
 import "../styles/details.css";
 
 // "2026-11-27" -> "27 Nov 2026". We build the date from its parts so the day can't
@@ -36,6 +38,7 @@ const PRIZE_PER = {
 };
 
 function Details() {
+  useOlympusBackground();
   // useParams reads the :id part of the URL (/events/:id).
   const { id } = useParams();
   const { events } = useEvents();
@@ -47,7 +50,7 @@ function Details() {
   // FR02: an invalid ID gets useful feedback and a way forward.
   if (!event) {
     return (
-      <div className="notice">
+      <div className="details-page notice-page olympus"><div className="panel">
         <h1>Event not found</h1>
         <p>
           We couldn&rsquo;t find an event called &ldquo;{id}&rdquo;. It may
@@ -56,7 +59,7 @@ function Details() {
         <Link to="/events" className="btn btn-primary">
           Back to all events
         </Link>
-      </div>
+      </div></div>
     );
   }
 
@@ -67,7 +70,7 @@ function Details() {
   const { about, schedule, prize } = event; // schedule and prize are optional: check before using
 
   return (
-    <article className="details-page">
+    <article className="details-page olympus">
       <p className="details-back">
         {/* Came from the list? Go BACK one step, so the same filters and scroll position return.
             Opened from a link or typed URL? Fall back to a normal link to /events. */}
@@ -84,7 +87,7 @@ function Details() {
         </Link>
       </p>
 
-      <header className="details-hero">
+      <header className="details-hero panel">
         <div className="details-hero-text">
           <p className="details-host">{event.host} presents</p>
           <p className="details-kicker">
@@ -107,14 +110,14 @@ function Details() {
       <div className="details-layout">
         <div className="details-main">
           {about && (
-            <section aria-labelledby="happens-heading">
+            <section className="panel" aria-labelledby="happens-heading">
               <h2 id="happens-heading">What happens</h2>
               <p>{about}</p>
             </section>
           )}
 
           {schedule && schedule.length > 0 && (
-            <section aria-labelledby="timeline-heading">
+            <section className="panel" aria-labelledby="timeline-heading">
               <h2 id="timeline-heading">Timeline</h2>
               {/* An ordered list: the order of the steps IS the information. */}
               <ol className="timeline">
@@ -129,7 +132,7 @@ function Details() {
           )}
 
           {prize && (
-            <section aria-labelledby="prize-heading">
+            <section className="panel" aria-labelledby="prize-heading">
               <h2 id="prize-heading">Prizes</h2>
               <p className="details-note">Cash is {PRIZE_PER[prize.per] ?? "per winner"}.</p>
               <ol className="prizes">
@@ -145,7 +148,7 @@ function Details() {
           )}
         </div>
 
-        <aside className="details-book" aria-labelledby="book-heading">
+        <aside className="details-book panel" aria-labelledby="book-heading">
           <h2 id="book-heading">Book this event</h2>
 
           <p className="details-price">

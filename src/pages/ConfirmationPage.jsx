@@ -1,15 +1,18 @@
 import { Link, useLocation } from "react-router-dom";
 import { formatPKR } from "../rules/pricing.js";
+import { useOlympusBackground } from "../components/useOlympusBackground.js";
+import "../styles/olympus.css";
 import "../styles/plan.css";
 
 // /confirmation: the receipt, passed here by RegisterPage through the router's `state`.
 // If someone opens this URL directly there is no state, so we explain instead of crashing.
 export default function ConfirmationPage() {
+  useOlympusBackground();
   const receipt = useLocation().state?.receipt;
 
   if (!receipt) {
     return (
-      <section className="confirmation-page">
+      <section className="confirmation-page olympus">
         <h1>Confirmation</h1>
         <p>There is no registration to show. Pick some events and register first.</p>
         <Link className="btn btn-primary" to="/events">Browse events</Link>
@@ -18,8 +21,9 @@ export default function ConfirmationPage() {
   }
 
   return (
-    <section className="confirmation-page">
+    <section className="confirmation-page olympus">
       <h1>You're registered, {receipt.nickname}</h1>
+      <div className="panel receipt">
       <p>Reference number: <strong className="reference">{receipt.reference}</strong></p>
       <table>
         <caption>Your events</caption>
@@ -46,7 +50,8 @@ export default function ConfirmationPage() {
         </tfoot>
       </table>
       <p className="plan-hint">This booking is simulated. No payment was taken.</p>
-      <Link className="btn btn-primary" to="/events">Back to events</Link>
+      </div>
+      <p><Link className="btn btn-primary" to="/events">Back to events</Link></p>
     </section>
   );
 }

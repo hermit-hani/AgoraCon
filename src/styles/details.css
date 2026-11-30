@@ -1,133 +1,70 @@
-/* Event details page, in the homepage's language: midnight and deep teal, antique gold, ivory.
-   Everything is scoped under .details-page so no other page is affected.
-   Fonts (Cinzel, Rozha One, Cormorant Garamond, Great Vibes) must be loaded in index.html
-   with the same Google Fonts link the homepage uses; the Georgia fallbacks keep it readable. */
+/* Event details page. Look comes from olympus.css (panels, buttons, labels); this file is layout only. */
+.details-page { font-size: 1.05rem; line-height: 1.6; }
 
-.details-page {
-  --midnight: #10272e;
-  --deep-teal: #183b40;
-  --gold: #c4a36a;
-  --pale-gold: #e2c995;
-  --ivory: #f7f1e7;
-  --muted-ivory: rgba(247, 241, 231, 0.82);
-  --glass: rgba(220, 232, 222, 0.08);
-  --glass-border: rgba(232, 214, 173, 0.26);
-
-  /* No background of its own: the page shows whatever background the events page has. */
-  max-width: 74rem;
-  margin: 1rem auto 2.5rem;
-  padding: clamp(1rem, 3vw, 2rem);
-  color: var(--glass);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.2rem;
-  line-height: 1.6;
-  /* Cormorant's default numerals are old-style (a '0' looks like an 'o'); lining figures read better for times and prices. */
-  font-variant-numeric: lining-nums;
-}
-
-.details-page a { color: var(--pale-gold); }
-.details-page a:focus-visible, .details-page .btn:focus-visible { outline: 3px solid var(--pale-gold); outline-offset: 3px; }
-
-.details-page .details-back { margin: 0 0 1.25rem; font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.12em; }
+.details-page .details-back { margin: 0 0 1rem; font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.12em; }
 .details-page .details-back a { text-decoration: none; }
 .details-page .details-back a:hover { text-decoration: underline; }
 
 /* ---- banner ---- */
-.details-page .details-hero { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: end; padding-bottom: 1.75rem; border-bottom: 1px solid var(--glass-border); }
+.details-page .details-hero { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; }
 @media (min-width: 52rem) { .details-page .details-hero { grid-template-columns: 1fr auto; gap: 2.5rem; } }
-.details-page .details-host { margin: 0; font-family: "Great Vibes", "Brush Script MT", cursive; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; color: var(--pale-gold); }
-.details-page .details-kicker { margin: 0.25rem 0 0; font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-ivory); }
-.details-page h1 { margin: 0.4rem 0 0.75rem; font-family: "Rozha One", "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 1.05; color: var(--ivory); }
-.details-page .details-summary { margin: 0; max-width: 40rem; font-size: 1.35rem; color: var(--muted-ivory); }
+.details-page .details-host { margin: 0; font-family: "Great Vibes", "Brush Script MT", cursive; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; color: var(--salmon); }
+.details-page .details-kicker { margin: 0.2rem 0 0; font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--salmon); }
+.details-page .details-summary { margin: 0; max-width: 40rem; font-size: 1.2rem; color: var(--muted); }
 
-/* The plaque: a notched, gold-edged tablet (same shape as the homepage buttons). */
+/* The plaque: a notched tablet with the date and time. */
 .details-page .details-plaque {
-  --cut: 14px;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-  min-width: 15rem;
-  padding: 1.4rem 2rem 1.3rem;
-  text-align: center;
-  background: linear-gradient(135deg, var(--pale-gold), #a98550);
+  --cut: 14px; position: relative; isolation: isolate; display: grid; justify-items: center; gap: 0.15rem;
+  min-width: 15rem; padding: 1.4rem 2rem 1.3rem; text-align: center;
+  background: linear-gradient(135deg, #f8d3c3, var(--salmon-deep));
   clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
 }
 .details-page .details-plaque::before {
-  position: absolute;
-  z-index: -1;
-  inset: 1.5px;
-  content: "";
-  background: rgba(10, 32, 38, 0.94);
+  position: absolute; z-index: -1; inset: 1.5px; content: ""; background: var(--panel);
   clip-path: polygon(calc(var(--cut) - 1px) 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px), 0 calc(var(--cut) - 1px));
 }
-.details-page .plaque-weekday { font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-ivory); }
-.details-page .plaque-date { font-family: "Rozha One", Georgia, serif; font-size: 2.6rem; line-height: 1.05; color: var(--pale-gold); }
+.details-page .plaque-weekday { font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.details-page .plaque-date { font-family: "Rozha One", Georgia, serif; font-size: 2.6rem; line-height: 1.05; color: var(--salmon); }
 .details-page .plaque-time { font-family: "Cinzel", Georgia, serif; font-size: 1rem; letter-spacing: 0.08em; }
-.details-page .plaque-zone { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--glass-border); font-size: 1.1rem; font-style: italic; color: var(--muted-ivory); }
+.details-page .plaque-zone { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--edge-soft); font-style: italic; color: var(--muted); }
 
 /* ---- layout ---- */
-.details-page .details-layout { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 2rem; }
-/* Phones: the booking panel comes first so the price and button aren't buried. */
-.details-page .details-book { order: -1; }
+.details-page .details-layout { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 1.75rem; }
+.details-page .details-book { order: -1; }   /* phones: price and button first */
 @media (min-width: 52rem) {
-  .details-page .details-layout { grid-template-columns: 1fr 21rem; gap: 3rem; align-items: start; }
+  .details-page .details-layout { grid-template-columns: 1fr 21rem; align-items: start; }
   .details-page .details-book { order: 0; position: sticky; top: 1rem; }
 }
+.details-page .details-main { display: grid; gap: 1.5rem; }
+.details-page .details-main p { margin: 0; max-width: 40rem; font-size: 1.15rem; line-height: 1.65; }
 
-.details-page section { margin-bottom: 2.25rem; }
-/* Section headings: Cinzel with a fading gold rule after the text. */
-.details-page h2 { display: flex; align-items: center; gap: 1rem; margin: 0 0 0.9rem; font-family: "Cinzel", Georgia, serif; font-weight: 600; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--pale-gold); }
-.details-page section h2::after { flex: 1; height: 1px; content: ""; background: linear-gradient(90deg, var(--glass-border), transparent); }
-.details-page .details-main p { max-width: 38rem; font-size: 1.3rem; line-height: 1.65; }
-
-/* ---- timeline: a gold line with a diamond at each step ---- */
-.details-page .timeline { list-style: none; margin: 0.5rem 0 0 0.4rem; padding: 0 0 0 1.6rem; border-left: 1px solid var(--gold); display: grid; gap: 1rem; }
+/* ---- timeline: a salmon line with a diamond at each step ---- */
+.details-page .timeline { list-style: none; margin: 0.6rem 0 0 0.4rem; padding: 0 0 0 1.6rem; border-left: 1px solid var(--salmon); display: grid; gap: 1rem; }
 .details-page .timeline li { position: relative; display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.75rem; align-items: baseline; }
-.details-page .timeline li::before { position: absolute; left: calc(-1.6rem - 5px); top: 0.55em; width: 9px; height: 9px; content: ""; background: var(--gold); transform: rotate(45deg); }
-.details-page .timeline time { font-family: "Cinzel", Georgia, serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.06em; color: var(--pale-gold); font-variant-numeric: tabular-nums; }
-.details-page .timeline span { font-size: 1.25rem; }
+.details-page .timeline li::before { position: absolute; left: calc(-1.6rem - 5px); top: 0.55em; width: 9px; height: 9px; content: ""; background: var(--salmon); transform: rotate(45deg); }
+.details-page .timeline time { font-family: "Cinzel", Georgia, serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.06em; color: var(--salmon); font-variant-numeric: tabular-nums; }
 
-/* ---- prizes: three tablets, first place picked out in gold ---- */
-.details-page .details-note { margin: 0; font-size: 1.05rem; color: var(--muted-ivory); }
-.details-page section .details-note { margin-bottom: 0.9rem; }
-.details-page .prizes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: 1fr; }
+/* ---- prizes ---- */
+.details-page .details-note { margin: 0; font-size: 0.98rem; color: var(--muted); }
+.details-page .prizes { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: 1fr; }
 @media (min-width: 40rem) { .details-page .prizes { grid-template-columns: repeat(3, 1fr); } }
-.details-page .prizes li { display: grid; gap: 0.2rem; align-content: start; padding: 1rem 1.1rem 1.1rem; background: var(--glass); border: 1px solid var(--glass-border); border-top: 3px solid var(--gold); }
-.details-page .prizes li:first-child { background: rgba(196, 163, 106, 0.16); border-color: var(--gold); border-top-width: 3px; }
-.details-page .prizes strong { font-family: "Cinzel", Georgia, serif; font-size: 0.95rem; letter-spacing: 0.14em; color: var(--pale-gold); }
-.details-page .prizes li span:nth-of-type(1) { font-family: "Rozha One", Georgia, serif; font-size: 1.8rem; line-height: 1.15; }
-.details-page .prizes li span:nth-of-type(2) { font-size: 1.15rem; color: var(--muted-ivory); }
+.details-page .prizes li { display: grid; gap: 0.2rem; align-content: start; padding: 1rem 1.1rem; background: var(--panel-deep); border: 1px solid var(--edge-soft); border-top: 3px solid var(--salmon-deep); }
+.details-page .prizes li:first-child { border-color: var(--salmon); border-top-color: var(--salmon); background: rgba(242, 184, 162, 0.14); }
+.details-page .prizes strong { font-family: "Cinzel", Georgia, serif; font-size: 0.9rem; letter-spacing: 0.14em; color: var(--salmon); }
+.details-page .prizes li span:nth-of-type(1) { font-family: "Rozha One", Georgia, serif; font-size: 1.7rem; line-height: 1.15; }
+.details-page .prizes li span:nth-of-type(2) { color: var(--muted); }
 
 /* ---- booking panel ---- */
-.details-page .details-book { display: grid; gap: 0.9rem; padding: 1.4rem; background: rgba(10, 32, 38, 0.72); border: 1px solid var(--gold); box-shadow: 0 0 0 4px rgba(196, 163, 106, 0.08); }
+.details-page .details-book { display: grid; gap: 0.9rem; }
 .details-page .details-book h2 { margin: 0; }
-.details-page .details-price { margin: 0; font-size: 1.15rem; color: var(--muted-ivory); }
-.details-page .details-price strong { font-family: "Rozha One", Georgia, serif; font-weight: 400; font-size: 2.2rem; color: var(--pale-gold); }
+.details-page .details-price { margin: 0; color: var(--muted); }
+.details-page .details-price strong { font-family: "Rozha One", Georgia, serif; font-weight: 400; font-size: 2.2rem; color: var(--salmon); }
 .details-page .details-price del { margin-right: 0.4rem; opacity: 0.7; }
-.details-page .details-facts { margin: 0; display: grid; gap: 0.6rem; padding: 0.9rem 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+.details-page .details-facts { margin: 0; display: grid; gap: 0.6rem; padding: 0.9rem 0; border-top: 1px solid var(--edge-soft); border-bottom: 1px solid var(--edge-soft); }
 .details-page .details-facts div { display: flex; justify-content: space-between; gap: 1rem; }
-.details-page .details-facts dt { font-family: "Cinzel", Georgia, serif; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-ivory); padding-top: 0.2rem; }
+.details-page .details-facts dt { font-family: "Cinzel", Georgia, serif; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--salmon); padding-top: 0.2rem; }
 .details-page .details-facts dd { margin: 0; text-align: right; }
+.details-page .details-facts dd small { display: block; font-size: 0.9rem; color: var(--muted); }
 
-/* Buttons: same Cinzel plaque look as the homepage. The primary one is the notched gold plate. */
-.details-page .details-book .btn {
-  --cut: 10px;
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3rem; padding: 0 1.4rem;
-  font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--pale-gold); background: transparent; border: 2px solid var(--gold); border-radius: 0; cursor: pointer;
-}
-.details-page .details-book .btn-primary {
-  color: #172a2d; border: 0;
-  background: linear-gradient(135deg, #e8d09c, var(--gold));
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
-}
-.details-page .details-book .btn:hover:not(:disabled) { filter: drop-shadow(0 0 10px rgba(226, 201, 149, 0.5)); }
-.details-page .details-book .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-/* Text for screen readers only (the "Normal price" label before the crossed-out price). */
-.details-page .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-.details-page .details-facts dd small { display: block; font-size: 0.95rem; color: var(--muted-ivory); }
+/* ---- "event not found" notice ---- */
+.details-page.notice-page .panel { max-width: 36rem; display: grid; gap: 0.8rem; justify-items: start; }

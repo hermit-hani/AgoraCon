@@ -19,7 +19,7 @@
   z-index: 2; /* above the stretched link */
   cursor: pointer;
 }
-.event-card:hover { border-color: rgba(226, 201, 149, 0.7); }
+.event-card:hover { border-color: #a98550; }
 /* When the title link has keyboard focus, show the ring around the whole card. */
-.event-card:focus-within { outline: 2px solid rgba(226, 201, 149, 0.9); outline-offset: 2px; }
+.event-card:focus-within { outline: 2px solid #8a6a2e; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .event-card { transition: none; } }

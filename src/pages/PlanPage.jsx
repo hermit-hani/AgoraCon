@@ -4,6 +4,8 @@ import { usePlan } from "../context/PlanContext.jsx";
 import { buildPlan } from "../rules/plan.js";
 import { isFixedTeam, isTeamEvent, rangeLabel, seatsLabel } from "../rules/seats.js";
 import { formatPKR, todayISO } from "../rules/pricing.js";
+import { useOlympusBackground } from "../components/useOlympusBackground.js";
+import "../styles/olympus.css";
 import "../styles/plan.css";
 
 // /plan: the visitor's chosen events, with a live total.
@@ -11,13 +13,14 @@ import "../styles/plan.css";
 // saved items + the current events on EVERY render (a "derived value"), so if the
 // events data changes, the page changes with it.
 export default function PlanPage() {
+  useOlympusBackground();
   const { events, errorMessage, retry } = useEvents();
   const { items, removeItem, setQuantity } = usePlan();
 
   // Conditional rendering: pick what to show.
   if (items.length === 0) {
     return (
-      <section className="plan-page">
+      <section className="plan-page olympus">
         <h1>My plan</h1>
         <p>Your plan is empty. Pick events and they appear here with a running total.</p>
         <Link className="btn btn-primary" to="/events">Browse events</Link>
@@ -26,7 +29,7 @@ export default function PlanPage() {
   }
   if (events.length === 0) {
     return (
-      <section className="plan-page">
+      <section className="plan-page olympus">
         <h1>My plan</h1>
         {errorMessage ? (
           <div className="plan-problem" role="alert">
@@ -43,7 +46,7 @@ export default function PlanPage() {
   const plan = buildPlan(items, events, todayISO());
 
   return (
-    <section className="plan-page">
+    <section className="plan-page olympus">
       <h1>My plan</h1>
       <div className="plan-layout">
         <ul className="plan-lines">
@@ -52,13 +55,13 @@ export default function PlanPage() {
             const team = isTeamEvent(event);
             const qtyId = `qty-${event.id}`;
             return (
-              <li key={line.id} className={`plan-line${check.ok ? "" : " plan-line-bad"}`}>
+              <li key={line.id} className={`plan-line panel${check.ok ? "" : " plan-line-bad"}`}>
                 <h2><Link to={`/events/${event.id}`}>{event.title}</Link></h2>
                 <p className="plan-meta">{event.host} &middot; {event.zone} &middot; {seatsLabel(event)}</p>
 
                 {isFixedTeam(event) ? (
                   // A team of an exact size: nothing to change, so show it as text.
-                  <p className="plan-meta">One team of {event.minTeam} people ({rangeLabel(event).toLowerCase()})</p>
+                  <p className="plan-meta">One team of {event.minTeam} people</p>
                 ) : (
                   <div className="plan-qty">
                     <label htmlFor={qtyId}>{team ? "Group size" : "Seats"}</label>
@@ -99,7 +102,7 @@ export default function PlanPage() {
           })}
         </ul>
 
-        <aside className="plan-summary" aria-live="polite">
+        <aside className="plan-summary panel" aria-live="polite">
           <h2>Summary</h2>
           <dl>
             <div><dt>Events</dt><dd>{plan.lines.length}</dd></div>

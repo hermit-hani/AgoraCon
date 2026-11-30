@@ -6,6 +6,8 @@ import { buildPlan } from "../rules/plan.js";
 import { isTeamEvent } from "../rules/seats.js";
 import { todayISO } from "../rules/pricing.js";
 import { ids, validateRegistration } from "../rules/registration.js";
+import { useOlympusBackground } from "../components/useOlympusBackground.js";
+import "../styles/olympus.css";
 import "../styles/plan.css";
 
 // One labelled input with its own error messages underneath.
@@ -39,6 +41,7 @@ function Field({ id, label, value, onChange, errors, hint, inputMode }) {
 // /register: a controlled form (React state holds every value, inputs just show it).
 // Only a nickname and ages are collected. No real personal or payment details.
 export default function RegisterPage() {
+  useOlympusBackground();
   const { events, errorMessage, retry } = useEvents();
   const { items, clear } = usePlan();
   const navigate = useNavigate();
@@ -58,7 +61,7 @@ export default function RegisterPage() {
 
   if (items.length === 0) {
     return (
-      <section className="register-page">
+      <section className="register-page olympus">
         <h1>Register</h1>
         <p>There is nothing to register for yet: your plan is empty.</p>
         <Link className="btn btn-primary" to="/events">Browse events</Link>
@@ -67,7 +70,7 @@ export default function RegisterPage() {
   }
   if (events.length === 0) {
     return (
-      <section className="register-page">
+      <section className="register-page olympus">
         <h1>Register</h1>
         {errorMessage ? (
           <div className="plan-problem" role="alert">
@@ -87,7 +90,7 @@ export default function RegisterPage() {
   // The plan is re-checked on every render. If it became invalid, registering is blocked.
   if (plan.hasProblem) {
     return (
-      <section className="register-page">
+      <section className="register-page olympus">
         <h1>Register</h1>
         <div className="plan-problem" role="alert">
           <p><strong>Problem:</strong> Something in your plan changed and needs fixing before you can register.</p>
@@ -143,7 +146,7 @@ export default function RegisterPage() {
   const maxMinAge = Math.max(...plan.lines.map((l) => l.event.minAge));
 
   return (
-    <section className="register-page">
+    <section className="register-page olympus">
       <h1>Register</h1>
       {errors.length > 0 && (
         <div ref={summaryRef} tabIndex={-1} role="alert" className="error-summary">
@@ -168,7 +171,7 @@ export default function RegisterPage() {
       )}
 
       <form onSubmit={handleSubmit} noValidate>
-        <fieldset>
+        <fieldset className="panel">
           <legend>About you</legend>
           <Field id={ids.nickname} label="Nickname" value={nickname} onChange={setNickname} errors={errors} />
           <Field
@@ -183,7 +186,7 @@ export default function RegisterPage() {
         </fieldset>
 
         {plan.lines.filter((l) => isTeamEvent(l.event)).map((l) => (
-          <fieldset key={l.id}>
+          <fieldset key={l.id} className="panel">
             <legend>Team for {l.event.title}</legend>
             <Field
               id={ids.teamName(l.id)}

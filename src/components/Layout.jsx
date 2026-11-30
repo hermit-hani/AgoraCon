@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import DemoControls from "./DemoControls.jsx";
+import PlanNavLink from "./PlanNavLink.jsx";
 
 // Small decorative pillar shown next to the brand on the home page only.
 function PillarIcon() {
@@ -37,6 +38,9 @@ export default function Layout() {
             </li>
             <li>
               <NavLink to="/events">Events</NavLink>
+            </li>
+            <li>
+              <NavLink to="/plan">My Plan</NavLink>
             </li>
           </ul>
         </nav>
