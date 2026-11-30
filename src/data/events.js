@@ -676,7 +676,7 @@ export const events = [
     "host": "Artemis",
     "type": "Workshop",
     "format": "",
-    "zone": "Photography Studio",
+    "zone": "A Block Lawn",
     "start": "2026-12-05T14:00",
     "end": "2026-12-05T15:30",
     "price": 800,
